@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>بوابة الدخول | Entry Gate</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg">
+  <link rel="apple-touch-icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#3b82f6;--primary-light:#60a5fa;--primary-lighter:#dbeafe;--primary-dark:#1d4ed8;--success:#10b981;--success-bg:#d1fae5;--danger:#ef4444;--danger-bg:#fee2e2;--warning:#f59e0b;--warning-bg:#fef3c7;--white:#fff;--off-white:#f0f6ff;--gray-50:#f8fafc;--gray-100:#f1f5f9;--gray-200:#e2e8f0;--gray-300:#cbd5e1;--gray-400:#94a3b8;--gray-500:#64748b;--gray-600:#475569;--gray-700:#334155;--gray-800:#1e293b;--gray-900:#0f172a;--shadow-sm:0 1px 3px rgba(0,0,0,0.08);--shadow:0 8px 24px rgba(0,0,0,0.12);--radius:14px;--radius-sm:8px;--radius-full:9999px;--transition:0.3s cubic-bezier(0.4,0,0.2,1)}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',sans-serif;background:var(--gray-900);color:var(--gray-800);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif}
+.hidden{display:none!important}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:var(--radius-sm)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* header */
+.guard-header{width:100%;max-width:860px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gray-800);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:12px 18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.guard-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.guard-brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:2px solid rgba(255,255,255,0.15)}
+.guard-brand-info h1{font-size:1.05rem;font-weight:800}
+.guard-brand-info p{font-size:.78rem;color:var(--gray-400)}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:none;border-radius:var(--radius-full);background:var(--gray-700);color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;transition:var(--transition);font-family:inherit}
+.lang-btn:hover{background:var(--primary)}
+.lang-btn i{font-size:.9rem}
+
+/* card */
+.guard-card{width:100%;max-width:860px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;animation:fadeInUp .45s ease}
+.guard-tabs{display:flex;gap:8px;margin-bottom:20px}
+.guard-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--gray-50);color:var(--gray-600);font-weight:700;font-size:.9rem;cursor:pointer;transition:var(--transition);font-family:inherit}
+.guard-tab.active{background:var(--primary-lighter);border-color:var(--primary);color:var(--primary-dark)}
+.guard-tab:hover{transform:translateY(-1px)}
+.guard-form{display:flex;flex-direction:column;gap:14px}
+.guard-form label{font-size:.85rem;font-weight:700;color:var(--gray-700);display:flex;align-items:center;gap:8px}
+.guard-input-wrap{display:flex;gap:10px}
+.guard-input{flex:1;padding:14px 16px;border:2px solid var(--gray-200);border-radius:var(--radius-sm);font-size:1.05rem;font-weight:600;background:var(--gray-50);outline:none;font-family:inherit;transition:var(--transition)}
+.guard-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(59,130,246,0.12);background:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:none;border-radius:var(--radius-sm);font-size:.92rem;font-weight:700;cursor:pointer;transition:var(--transition);min-height:46px;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 14px rgba(26,115,232,0.35)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-success{background:var(--success);color:#fff}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-whatsapp{background:#25d366;color:#fff}
+
+/* scanner */
+.scanner-box{position:relative;border-radius:var(--radius-sm);overflow:hidden;background:#000;min-height:220px;display:flex;align-items:center;justify-content:center}
+#scannerVideo{width:100%;max-height:320px;object-fit:cover}
+.scanner-placeholder{color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.9rem;padding:20px;text-align:center}
+.scanner-placeholder i{font-size:2.4rem;color:var(--primary-light)}
+.scanner-overlay-label{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,0.7);color:#fff;font-size:.75rem;padding:6px 14px;border-radius:var(--radius-full)}
+.scanner-actions{display:flex;gap:10px;margin-top:12px}
+.scanner-actions .btn{flex:1}
+
+/* result */
+.result{display:none;margin-top:20px;border-radius:var(--radius);padding:22px;animation:fadeInUp .35s ease}
+.result.show{display:block}
+.result-valid{background:var(--success-bg);border:2px solid #6ee7b7}
+.result-invalid{background:var(--danger-bg);border:2px solid #fca5a5}
+.result-pending{background:var(--warning-bg);border:2px solid #fcd34d}
+.result-header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.result-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff;flex-shrink:0}
+.result-valid .result-icon{background:var(--success)}
+.result-invalid .result-icon{background:var(--danger)}
+.result-pending .result-icon{background:var(--warning)}
+.result-header h2{font-size:1.2rem;font-weight:800}
+.result-header p{font-size:.82rem;color:var(--gray-500)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.result-grid .r-item{background:rgba(255,255,255,0.85);border-radius:var(--radius-sm);padding:12px 14px}
+.r-item span{display:block;font-size:.75rem;color:var(--gray-500);font-weight:700;margin-bottom:2px}
+.r-item strong{font-size:.95rem;color:var(--gray-800);direction:ltr;display:block;text-align:right}
+html[dir="ltr"] .r-item strong{text-align:left}
+.result-actions{display:flex;gap:10px;margin-top:16px}
+
+/* recent */
+.recent{margin-top:24px}
+.recent h3{font-size:.9rem;font-weight:800;color:var(--gray-600);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.recent-list{display:flex;flex-direction:column;gap:8px}
+.recent-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-sm);padding:10px 14px;font-size:.85rem}
+.recent-item .r-left{display:flex;align-items:center;gap:10px;min-width:0}
+.recent-item .r-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff;flex-shrink:0}
+.recent-item .r-icon.ok{background:var(--success)}
+.recent-item .r-icon.no{background:var(--danger)}
+.recent-item .r-icon.warn{background:var(--warning)}
+.recent-item .r-code{font-weight:800;color:var(--gray-800);direction:ltr}
+.recent-item .r-name{color:var(--gray-500);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-item .r-time{font-size:.72rem;color:var(--gray-400);white-space:nowrap}
+
+.footer-note{margin-top:16px;font-size:.75rem;color:var(--gray-500);text-align:center}
+.footer-note i{color:var(--primary-light)}
+@media (max-width:560px){
+  .guard-input-wrap{flex-direction:column}
+  .result-grid{grid-template-columns:1fr}
+  .recent-item{flex-wrap:wrap}
+}
+  </style>
+</head>
+<body>
+
+  <!-- header -->
+  <header class="guard-header">
+    <div class="guard-brand">
+      <img src="logo.jpg" alt="Logo">
+      <div class="guard-brand-info">
+        <h1 id="gTitle">بوابة الدخول</h1>
+        <p id="gSubtitle">تحقق من زيارات اليوم والزائرين</p>
+      </div>
+    </div>
+    <button class="lang-btn" onclick="toggleLang()"><i class="fas fa-globe"></i> <span>English</span></button>
+  </header>
+
+  <!-- main card -->
+  <div class="guard-card">
+    <div class="guard-tabs">
+      <button class="guard-tab active" id="tabManual" onclick="switchTab('manual')">
+        <i class="fas fa-keyboard"></i> <span data-i18n="manualCheck">إدخال يدوي</span>
+      </button>
+      <button class="guard-tab" id="tabScan" onclick="switchTab('scan')">
+        <i class="fas fa-camera"></i> <span data-i18n="scanQr">مسح QR</span>
+      </button>
+    </div>
+
+    <!-- manual -->
+    <div id="manualPane">
+      <form id="guardForm" class="guard-form" onsubmit="handleCheck(event)">
+        <label for="guardInput"><i class="fas fa-search"></i> <span data-i18n="enterCode">كود الزائر أو رقم اللوحة</span></label>
+        <div class="guard-input-wrap">
+          <input class="guard-input" id="guardInput" placeholder="كود الزائر (مثال: 7KD2M9) أو رقم اللوحة" autocomplete="off" dir="ltr" style="text-align:right">
+          <button type="submit" class="btn btn-primary" id="guardSubmitBtn">
+            <i class="fas fa-check-circle"></i> <span data-i18n="verify">تحقق</span>
+          </button>
+        </div>
+        <p style="font-size:.78rem;color:var(--gray-500)" data-i18n="verifyHint">أدخل كود الزائر أو رقم لوحة أحد المقيمين للتحقق الفوري</p>
+      </form>
+    </div>
+
+    <!-- scanner -->
+    <div id="scanPane" class="hidden">
+      <div class="scanner-box">
+        <video id="scannerVideo" playsinline muted></video>
+        <div class="scanner-placeholder" id="scannerPlaceholder">
+          <i class="fas fa-camera"></i>
+          <span data-i18n="pressStart">اضغط زر التشغيل لفتح الكاميرا</span>
+        </div>
+        <div class="scanner-overlay-label hidden" id="scanningLabel"><i class="fas fa-spinner fa-spin"></i> <span data-i18n="scanning">جارٍ المسح...</span></div>
+      </div>
+      <div class="scanner-actions">
+        <button class="btn btn-primary" id="startScanBtn" onclick="startScan()">
+          <i class="fas fa-play"></i> <span data-i18n="startScan">تشغيل الكاميرا</span>
+        </button>
+        <button class="btn btn-danger hidden" id="stopScanBtn" onclick="stopScan()">
+          <i class="fas fa-stop"></i> <span data-i18n="stopScan">إيقاف</span>
+        </button>
+      </div>
+      <p style="font-size:.78rem;color:var(--gray-500);margin-top:10px;text-align:center" data-i18n="scanHint">وجه الكاميرا نحو رمز QR الخاص بالزيارة</p>
+    </div>
+
+    <!-- result -->
+    <div class="result" id="resultBox">
+      <div class="result-header">
+        <div class="result-icon" id="resultIcon"><i class="fas fa-check"></i></div>
+        <div>
+          <h2 id="resultTitle">---</h2>
+          <p id="resultSubtitle">---</p>
+        </div>
+      </div>
+      <div class="result-grid" id="resultGrid"></div>
+      <div class="result-actions" id="resultActions"></div>
+    </div>
+
+    <!-- recent -->
+    <div class="recent">
+      <h3><i class="fas fa-clock-rotate-left"></i> <span data-i18n="recentScans">آخر عمليات التحقق</span></h3>
+      <div class="recent-list" id="recentList"></div>
+    </div>
+  </div>
+
+  <div class="footer-note"><i class="fas fa-lock"></i> <span data-i18n="guardFooter">نظام تحقق بوابة الكومباوند</span> &mdash; <span data-i18n="support247">دعم فني 24 ساعة</span></div>
+
+  <div id="toastContainer" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="sync.js"></script>
+  <script>
+// ===== TRANSLATIONS =====
+var _t = {
+  ar: {
+    gateTitle:'بوابة الدخول',gateSubtitle:'تحقق من زيارات اليوم والزائرين',
+    manualCheck:'إدخال يدوي',scanQr:'مسح QR',enterCode:'كود الزائر أو رقم اللوحة',
+    verify:'تحقق',verifyHint:'أدخل كود الزائر أو رقم لوحة أحد المقيمين للتحقق الفوري',
+    pressStart:'اضغط زر التشغيل لفتح الكاميرا',scanning:'جارٍ المسح...',
+    startScan:'تشغيل الكاميرا',stopScan:'إيقاف',scanHint:'وجه الكاميرا نحو رمز QR الخاص بالزيارة',
+    recentScans:'آخر عمليات التحقق',guardFooter:'نظام تحقق بوابة الكومباوند',support247:'دعم فني 24 ساعة',
+    validPass:'زيارة صالحة',welcomeMsg:'مرحباً بك، أهلاً بالزيارة',
+    invalidPass:'زيارة غير صالحة',invalidPassMsg:'كود الزيارة غير موجود أو غير مسموح به',
+    expiredPass:'يوم الزيارة غير مطابق',expiredPassMsg:'يوم الزيارة المحدد لا يوافق اليوم',
+    validResident:'مقيم نشط',validResidentMsg:'اشتراك الموقف ساري وفعال',
+    expiredResident:'اشتراك منتهي',expiredResidentMsg:'اشتراك الموقف لهذا المقيم منتهي',
+    pendingResident:'اشتراك قريب الانتهاء',pendingResidentMsg:'اشتراك الموقف ينتهي قريباً، يرجى التذكير بالتجديد',
+    notFound:'لا يوجد تطابق',notFoundMsg:'لم يتم العثور على كود أو لوحة مطابقة',
+    passType:'نوع الدخول',visitorPass:'زيارة',residentPass:'مقيم',
+    visitorName:'اسم الزائر',plate:'موديل العربية',clientName:'صاحب الاشتراك',
+    visitDate:'يوم الزيارة',expiresAt:'ينتهي في',
+    subscription:'الاشتراك',package:'الباقة',active:'نشط',expired:'منتهي',
+    endSoon:'قريب الانتهاء',allowEntry:'السماح بالدخول',denyEntry:'منع الدخول',
+    newScan:'تحقق جديد',entryAllowed:'مسموح بالدخول',entryDenied:'تم منع الدخول',
+    scanError:'تعذر قراءة الكود، حاول مرة أخرى',cameraError:'تعذر الوصول للكاميرا',noCode:'كود فارغ',
+  },
+  en: {
+    gateTitle:'Entry Gate',gateSubtitle:'Verify today\'s visits and guests',
+    manualCheck:'Manual Entry',scanQr:'Scan QR',enterCode:'Visitor code or plate number',
+    verify:'Verify',verifyHint:'Enter the visitor code or a resident plate for instant verification',
+    pressStart:'Press start to open the camera',scanning:'Scanning...',
+    startScan:'Start Camera',stopScan:'Stop',scanHint:'Point the camera at the visit QR code',
+    recentScans:'Recent Checks',guardFooter:'Compound Gate Verification System',support247:'24-Hour Support',
+    validPass:'Valid Visit',welcomeMsg:'Welcome, enjoy your visit',
+    invalidPass:'Invalid Visit',invalidPassMsg:'This visit code does not exist or is not permitted',
+    expiredPass:'Visit Day Mismatch',expiredPassMsg:'The visit date does not match today',
+    validResident:'Active Resident',validResidentMsg:'Parking subscription is active',
+    expiredResident:'Expired Subscription',expiredResidentMsg:'This resident parking subscription has expired',
+    pendingResident:'Subscription Ending Soon',pendingResidentMsg:'The parking subscription ends soon, please remind to renew',
+    notFound:'No Match',notFoundMsg:'No matching code or plate was found',
+    passType:'Entry Type',visitorPass:'Visit',residentPass:'Resident',
+    visitorName:'Visitor Name',plate:'Car Model',clientName:'Subscription Holder',
+    visitDate:'Visit Day',expiresAt:'Expires At',
+    subscription:'Subscription',package:'Package',active:'Active',expired:'Expired',
+    endSoon:'Ending Soon',allowEntry:'Allow Entry',denyEntry:'Deny Entry',
+    newScan:'New Check',entryAllowed:'Entry Allowed',entryDenied:'Entry Denied',
+    scanError:'Could not read the code, try again',cameraError:'Camera unavailable',noCode:'Empty code',
+  }
+};
+
+// ===== STORAGE =====
+var _s = {
+  get:function(k,d){try{var v=localStorage.getItem('parking_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+  getVisits:function(){return this.get('visits',[])},
+  getClients:function(){return this.get('clients',[])},
+};
+
+var _pkg = { monthly:{label:{ar:'شهري',en:'Monthly'},days:30,price:300},'3months':{label:{ar:'3 أشهر',en:'3 Months'},days:90,price:800},'6months':{label:{ar:'6 أشهر',en:'6 Months'},days:180,price:1500},yearly:{label:{ar:'سنوي',en:'Yearly'},days:365,price:2800} };
+
+var lang = localStorage.getItem('parking_language') === 'en' ? 'en' : 'ar';
+var recentLog = [];
+var scannerStream = null;
+var scanLoopId = null;
+
+function t(k){ return (_t[lang] && _t[lang][k]) || k; }
+function fmt(iso){ try{ return new Date(iso).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US', { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }); }catch(e){ return iso; } }
+
+function applyLang(){
+  document.documentElement.lang = lang === 'ar' ? 'ar' : 'en';
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('gTitle').textContent = t('gateTitle');
+  document.getElementById('gSubtitle').textContent = t('gateSubtitle');
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelector('.lang-btn span').textContent = lang === 'ar' ? 'English' : 'العربية';
+  document.getElementById('guardInput').placeholder = lang === 'ar' ? 'كود الزائر (مثال: 7KD2M9) أو رقم اللوحة' : 'Visitor code (e.g. 7KD2M9) or plate';
+}
+
+function toggleLang(){
+  lang = lang === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('parking_language', JSON.stringify(lang));
+  applyLang();
+}
+
+function toast(msg, type){
+  var el = document.createElement('div');
+  el.style.cssText = 'padding:10px 18px;border-radius:10px;color:#fff;font-size:.85rem;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:fadeInUp .3s ease;font-family:inherit';
+  el.style.background = type === 'error' ? '#ef4444' : type === 'warn' ? '#f59e0b' : '#10b981';
+  el.textContent = msg;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(function(){ el.style.opacity = '0'; el.style.transition = 'opacity .4s'; setTimeout(function(){ el.remove(); }, 400); }, 2600);
+}
+
+function switchTab(tab){
+  var manual = document.getElementById('manualPane'), scan = document.getElementById('scanPane');
+  document.getElementById('tabManual').classList.toggle('active', tab === 'manual');
+  document.getElementById('tabScan').classList.toggle('active', tab === 'scan');
+  manual.classList.toggle('hidden', tab !== 'manual');
+  scan.classList.toggle('hidden', tab !== 'scan');
+  hideResult();
+  if(tab === 'scan'){ startScan(); } else { stopScan(); }
+}
+
+function startScan(){
+  if(scannerStream) return;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast(t('cameraError'),'error'); return; }
+  navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' } }).then(function(stream){
+    scannerStream = stream;
+    var video = document.getElementById('scannerVideo');
+    video.srcObject = stream;
+    video.style.display = 'block';
+    document.getElementById('scannerPlaceholder').style.display = 'none';
+    document.getElementById('scanningLabel').classList.remove('hidden');
+    document.getElementById('startScanBtn').classList.add('hidden');
+    document.getElementById('stopScanBtn').classList.remove('hidden');
+    video.play();
+    scanLoopId = setInterval(scanFrame, 350);
+  }).catch(function(){ toast(t('cameraError'),'error'); });
+}
+
+function stopScan(){
+  if(scannerStream){ scannerStream.getTracks().forEach(function(tr){ tr.stop(); }); scannerStream = null; }
+  if(scanLoopId){ clearInterval(scanLoopId); scanLoopId = null; }
+  var video = document.getElementById('scannerVideo');
+  video.style.display = 'none';
+  document.getElementById('scannerPlaceholder').style.display = 'flex';
+  document.getElementById('scanningLabel').classList.add('hidden');
+  document.getElementById('startScanBtn').classList.remove('hidden');
+  document.getElementById('stopScanBtn').classList.add('hidden');
+}
+
+function scanFrame(){
+  var video = document.getElementById('scannerVideo');
+  if(!video || !scannerStream) return;
+  if(video.readyState < 2) return;
+  var canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+  var ctx = canvas.getContext('2d');
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  var data;
+  try{ data = ctx.getImageData(0, 0, canvas.width, canvas.height); }catch(e){ return; }
+  var res = jsQR(data.data, data.width, data.height, { inversionAttempts: 'dontInvert' });
+  if(res && res.data && /^[A-HJ-NP-Z2-9]{6}$/.test(res.data.trim())){
+    stopScan();
+    checkVisitCode(res.data.trim());
+  }
+}
+
+function handleCheck(e){
+  e.preventDefault();
+  var val = document.getElementById('guardInput').value.trim();
+  if(!val){ toast(t('noCode'),'error'); return; }
+  if(/^[A-HJ-NP-Z2-9]{6}$/i.test(val)){ checkVisitCode(val.toUpperCase()); }
+  else { checkPlate(val); }
+}
+
+function getSubscriptionStatus(c){
+  if(!c) return 'expired';
+  var exp = new Date(c.expirationDate).getTime();
+  var now = Date.now();
+  if(c.status === 'expired' || exp < now) return 'expired';
+  if((exp - now)/86400000 <= 7) return 'pending';
+  return 'active';
+}
+
+function todayStr(){var d=new Date(),y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day}
+
+function checkVisitCode(code){
+  var visits = _s.getVisits();
+  var visit = visits.find(function(v){ return v.visitCode === code; });
+  if(!visit || visit.status !== 'approved'){ showResult('invalid', t('invalidPass'), t('invalidPassMsg'), [], null); logScan(code, 'no', t('invalidPass')); return; }
+  if(visit.visitDate !== todayStr()){ showResult('invalid', t('expiredPass'), t('expiredPassMsg'), [], null); logScan(code, 'no', t('expiredPass')); return; }
+  var rows = [
+    { k:t('passType'), v:t('visitorPass') },
+    { k:t('visitorName'), v:visit.visitorName },
+    { k:t('plate'), v:visit.carModel },
+    { k:t('clientName'), v:visit.clientName },
+    { k:t('visitDate'), v:visit.visitDate },
+  ];
+  showResult('valid', t('validPass'), t('welcomeMsg'), rows, null);
+  logScan(code, 'ok', visit.visitorName);
+}
+
+function checkPlate(plate){
+  var q = plate.toUpperCase();
+  var clients = _s.getClients();
+  var client = clients.find(function(c){ return c.licensePlate.toUpperCase() === q; });
+  if(client){
+    var st = getSubscriptionStatus(client);
+    if(st === 'active'){
+      var rowsA = [
+        { k:t('passType'), v:t('residentPass') },
+        { k:t('clientName'), v:client.fullName },
+        { k:t('plate'), v:client.licensePlate },
+        { k:t('subscription'), v:t('active') },
+        { k:t('package'), v:(_pkg[client.package] ? _pkg[client.package].label[lang] : client.package) },
+        { k:t('expiresAt'), v:fmt(client.expirationDate) },
+      ];
+      showResult('valid', t('validResident'), t('validResidentMsg'), rowsA, null);
+      logScan(q, 'ok', client.fullName);
+    } else if(st === 'pending'){
+      var rowsP = [
+        { k:t('passType'), v:t('residentPass') },
+        { k:t('clientName'), v:client.fullName },
+        { k:t('plate'), v:client.licensePlate },
+        { k:t('subscription'), v:t('endSoon') },
+        { k:t('package'), v:(_pkg[client.package] ? _pkg[client.package].label[lang] : client.package) },
+        { k:t('expiresAt'), v:fmt(client.expirationDate) },
+      ];
+      showResult('pending', t('pendingResident'), t('pendingResidentMsg'), rowsP, null);
+      logScan(q, 'warn', client.fullName);
+    } else {
+      showResult('invalid', t('expiredResident'), t('expiredResidentMsg'), [], null);
+      logScan(q, 'no', t('expiredResident'));
+    }
+    return;
+  }
+  showResult('invalid', t('notFound'), t('notFoundMsg'), [], null);
+  logScan(q, 'no', t('notFound'));
+}
+
+function showResult(type, title, subtitle, rows, actions){
+  var box = document.getElementById('resultBox');
+  box.className = 'result show result-' + type;
+  var iconEl = document.getElementById('resultIcon');
+  iconEl.innerHTML = type === 'valid' ? '<i class="fas fa-check"></i>' : type === 'pending' ? '<i class="fas fa-exclamation-triangle"></i>' : '<i class="fas fa-xmark"></i>';
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultSubtitle').textContent = subtitle;
+  var grid = document.getElementById('resultGrid');
+  grid.innerHTML = rows.map(function(r){ return '<div class="r-item"><span>'+r.k+'</span><strong>'+esc(r.v)+'</strong></div>'; }).join('');
+  var act = document.getElementById('resultActions');
+  if(type === 'valid'){
+    act.innerHTML = '<button class="btn btn-success" onclick="hideResult()"><i class="fas fa-door-open"></i> '+t('allowEntry')+'</button>'
+      + '<button class="btn btn-outline" style="background:var(--gray-200);color:var(--gray-700)" onclick="hideResult()"><i class="fas fa-rotate"></i> '+t('newScan')+'</button>';
+  } else if(type === 'pending'){
+    act.innerHTML = '<button class="btn btn-success" onclick="hideResult()"><i class="fas fa-door-open"></i> '+t('allowEntry')+'</button>'
+      + '<button class="btn btn-outline" style="background:var(--gray-200);color:var(--gray-700)" onclick="hideResult()"><i class="fas fa-rotate"></i> '+t('newScan')+'</button>';
+  } else {
+    act.innerHTML = '<button class="btn btn-danger" onclick="hideResult()"><i class="fas fa-ban"></i> '+t('denyEntry')+'</button>'
+      + '<button class="btn btn-outline" style="background:var(--gray-200);color:var(--gray-700)" onclick="hideResult()"><i class="fas fa-rotate"></i> '+t('newScan')+'</button>';
+  }
+}
+
+function hideResult(){
+  document.getElementById('resultBox').className = 'result';
+  document.getElementById('guardInput').value = '';
+}
+
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function logScan(code, type, name){
+  recentLog.unshift({ code:code, type:type, name:name, time:new Date() });
+  if(recentLog.length > 8) recentLog.pop();
+  var list = document.getElementById('recentList');
+  list.innerHTML = recentLog.map(function(r){
+    var icon = r.type === 'ok' ? 'ok' : r.type === 'warn' ? 'warn' : 'no';
+    var ic = r.type === 'ok' ? 'fa-check' : r.type === 'warn' ? 'fa-exclamation-triangle' : 'fa-xmark';
+    return '<div class="recent-item"><div class="r-left"><div class="r-icon '+icon+'"><i class="fas '+ic+'"></i></div>'
+      + '<div style="min-width:0"><div class="r-code">'+esc(r.code)+'</div><div class="r-name">'+esc(r.name)+'</div></div></div>'
+      + '<div class="r-time">'+fmt(r.time.toISOString())+'</div></div>';
+  }).join('');
+}
+
+applyLang();
+  </script>
+</body>
+</html>
